@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>역사 인물·사건 기록 작품</title>
+<meta name="claude:search" content="독립운동가와 역사 사건을 다룬 포스터 작품 18점을 원본 디자인 그대로 보여 주는 전시 페이지. 작품마다 고유 주소가 있어 QR 코드로 바로 열린다. 누르면 크게 볼 수 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:#e9e9e7;color:#1d1d1b;font:17px/1.5 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+[hidden]{display:none!important}
+#view{overflow-x:auto}
+#view img{display:block;width:100%;height:auto;margin:0 auto;cursor:zoom-in}
+#view.big img{width:var(--big);max-width:none!important;cursor:zoom-out}
+#view img:focus-visible,a:focus-visible{outline:3px solid #1c5fd4;outline-offset:-3px}
+#list{max-width:760px;margin:auto;padding:32px 20px 48px}
+h1{font-size:32px;line-height:1.2;margin:0 0 20px}
+ul{list-style:none;margin:0;padding:0}
+#list a{display:block;padding:13px 0;border-top:1px solid #bdbdb8;color:inherit;text-decoration:none}
+#list a:hover{text-decoration:underline}
+</style></head><body>
+<main id="view" hidden></main>
+<nav id="list" hidden><h1>역사 인물·사건 기록 작품</h1><ul></ul></nav>
+<script>
+{
+const works=[
+  {id:"w01",t:"홍범도 · 대한독립군 총사령관",p:[["img/w01-1.jpg",2000,2829]]},
+  {id:"w02",t:"친일 경찰에게 체포된 독립운동가 김원봉",p:[["img/w02-1.png",794,1000]]},
+  {id:"w03",t:"김학순",p:[["img/w03-1.png",1055,1491]]},
+  {id:"w04",t:"지복영",p:[["img/w04-1.jpg",2000,2829]]},
+  {id:"w05",t:"허은",p:[["img/w05-1.jpg",2000,3000]]},
+  {id:"w06",t:"외교로 독립을 말하다, 김규식의 선택",p:[["img/w06-1.jpg",2000,2828],["img/w06-2.jpg",2000,2828]]},
+  {id:"w07",t:"단재 신채호",p:[["img/w07-1.png",1312,1199]]},
+  {id:"w08",t:"광주 학생 항일 운동",p:[["img/w08-1.png",1672,941]]},
+  {id:"w09",t:"왕산 허위",p:[["img/w09-1.png",1199,1312]]},
+  {id:"w10",t:"노덕술에게 고문당한 독립운동가들을 기억하다",p:[["img/w10-1.jpg",2000,3000]]},
+  {id:"w11",t:"독립운동가 여운형",p:[["img/w11-1.png",864,1152]]},
+  {id:"w12",t:"독립운동가 박열",p:[["img/w12-1.jpg",2000,3000]]},
+  {id:"w13",t:"기록 너머의 희생자들",p:[["img/w13-1.png",1123,1587]]},
+  {id:"w14",t:"시대에 맞선 남매의 선택 · 장재성과 장매성",p:[["img/w14-1.png",1587,2245]]},
+  {id:"w15",t:"강주룡",p:[["img/w15-1.png",864,1152]]},
+  {id:"w16",t:"3.1 만세 운동",p:[["img/w16-1.jpg",2000,2829]]},
+  {id:"w17",t:"광주학생항일운동의 업적",p:[["img/w17-1.png",1086,1448]]},
+  {id:"w18",t:"홍범도, 그 위대한 삶의 여정",p:[["img/w18-1.jpg",2000,2829],["img/w18-2.jpg",2000,2829],["img/w18-3.jpg",2000,2829],["img/w18-4.jpg",2000,2829],["img/w18-5.jpg",2000,2829],["img/w18-6.jpg",2000,2829],["img/w18-7.jpg",2000,2829]]}
+];
+const view=document.getElementById('view'),list=document.getElementById('list');
+for(const w of works){
+  const li=document.createElement('li'),a=document.createElement('a');
+  a.href='#'+w.id;a.textContent=w.t;li.append(a);list.querySelector('ul').append(li);
+}
+// 누른 지점을 중심으로 확대·축소
+function zoom(img,fx,fy,cx,cy){
+  const big=!view.classList.contains('big');
+  view.style.setProperty('--big',Math.max(innerWidth*2.2,img.clientWidth*1.6)+'px');
+  view.classList.toggle('big',big);
+  const r=img.getBoundingClientRect();
+  view.scrollLeft+=r.left+r.width*fx-cx;
+  scrollBy(0,r.top+r.height*fy-cy);
+}
+function show(){
+  const w=works.find(x=>x.id===location.hash.slice(1));
+  view.replaceChildren();view.classList.remove('big');
+  view.hidden=!w;list.hidden=!!w;
+  if(w)w.p.forEach(([src,W,H],i)=>{
+    const img=new Image(W,H);
+    img.src=src;img.alt=w.t+(w.p.length>1?` (${i+1}/${w.p.length}쪽)`:'');
+    img.style.maxWidth=(W>H*1.3?1600:1000)+'px';img.tabIndex=0;
+    img.onclick=e=>{const r=img.getBoundingClientRect();zoom(img,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,e.clientX,e.clientY)};
+    img.onkeydown=e=>{if(e.key==='Enter')zoom(img,.5,0,innerWidth/2,0)};
+    view.append(img);
+  });
+  scrollTo(0,0);
+}
+addEventListener('hashchange',show);show();
+}
+</script></body></html>
